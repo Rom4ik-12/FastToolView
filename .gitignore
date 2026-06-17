@@ -1,0 +1,33 @@
+# Gradle files
+.gradle/
+build/
+build_final_breakthrough/
+build_nuclear_russian/
+build_ultimate/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# Compiled archives (except wrappers)
+!gradle-wrapper.jar
+*.jar
+*.war
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

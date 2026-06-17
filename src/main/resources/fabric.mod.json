@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "fasttoolview",
+	"version": "1.0.0",
+	"name": "FastToolView",
+	"description": "Makes item switching instant.",
+	"authors": [
+		"Antigravity"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/fabricmc/fabric-example-mod"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.fasttoolview.FastToolViewMod"
+		]
+	},
+	"mixins": [
+		"fasttoolview.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": ">=1.21.0",
+		"java": ">=21"
+	}
+}
