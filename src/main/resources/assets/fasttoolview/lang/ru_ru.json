@@ -1,0 +1,8 @@
+{
+  "title.fasttoolview.config": "Настройки FastToolView",
+  "category.fasttoolview.general": "Основные",
+  "option.fasttoolview.instant": "Моментальная смена",
+  "option.fasttoolview.instant.tooltip": "Мгновенно переключать предметы без анимации опускания/подъёма.",
+  "option.fasttoolview.speed": "Скорость анимации смены",
+  "option.fasttoolview.speed.tooltip": "Множитель скорости анимации переключения предметов (1.0x = Обычная, 2.0x = в 2 раза быстрее). Работает, когда Моментальная смена ВЫКЛ."
+}

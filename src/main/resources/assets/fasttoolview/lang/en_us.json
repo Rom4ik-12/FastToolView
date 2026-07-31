@@ -1,0 +1,8 @@
+{
+  "title.fasttoolview.config": "FastToolView Settings",
+  "category.fasttoolview.general": "General",
+  "option.fasttoolview.instant": "Instant Switch",
+  "option.fasttoolview.instant.tooltip": "Instantly switch items without any animation.",
+  "option.fasttoolview.speed": "Animation Speed Multiplier",
+  "option.fasttoolview.speed.tooltip": "Speed multiplier for item switch animation (1.0x = Vanilla, 2.0x = 2x faster). Active when Instant Switch is OFF."
+}

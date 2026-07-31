@@ -10,6 +10,7 @@ public class FastToolViewMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        com.example.fasttoolview.config.ModConfig.load();
         LOGGER.info("FastToolView initialized!");
     }
 }

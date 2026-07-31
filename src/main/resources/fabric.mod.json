@@ -16,6 +16,9 @@
 	"entrypoints": {
 		"main": [
 			"com.example.fasttoolview.FastToolViewMod"
+		],
+		"modmenu": [
+			"com.example.fasttoolview.config.ModMenuIntegration"
 		]
 	},
 	"mixins": [
@@ -25,5 +28,9 @@
 		"fabricloader": ">=0.16.0",
 		"minecraft": ">=1.21.0",
 		"java": ">=21"
+	},
+	"suggests": {
+		"cloth-config": "*",
+		"modmenu": "*"
 	}
 }

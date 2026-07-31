@@ -2,8 +2,9 @@
 	"required": true,
 	"package": "com.example.fasttoolview.mixin",
 	"compatibilityLevel": "JAVA_21",
+	"refmap": "fasttoolview-refmap.json",
 	"mixins": [
-		"ItemInHandRendererMixin"
+		"HeldItemRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
