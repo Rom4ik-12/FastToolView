@@ -1,71 +1,78 @@
-# FastToolView
+<div align="center">
 
-[English](#english) | [Русский](#русский)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+  <img src="assets/readme/hero-light.svg" width="100%" alt="FastToolView — мгновенное переключение предметов для Minecraft Fabric">
+</picture>
+
+<br/>
+<br/>
+
+<a href="https://github.com/Rom4ik-12/FastToolView/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-download-dark.svg"><img src="assets/readme/btn-download-light.svg" height="44" alt="Скачать JAR"></picture></a>&#8202;<a href="https://github.com/Rom4ik-12/FastToolView/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-issues-dark.svg"><img src="assets/readme/btn-issues-light.svg" height="44" alt="Issues"></picture></a>
+
+</div>
 
 ---
 
-## English
+## Возможности
 
-**FastToolView** is a lightweight, client-side Minecraft mod built for the Fabric loader. It completely eliminates the re-equip (raise/lower) bobbing animation when switching items in your hotbar, making item transitions visually instant and seamless.
+<div align="center">
 
-This mod is ideal for PvP players, speedrunners, or anyone who prefers clean, rapid visual feedback without hand bobbing animations.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/features-dark.svg">
+  <img src="assets/readme/features-light.svg" width="100%" alt="Возможности FastToolView">
+</picture>
 
-### 🌟 Features
-- **Instant Item Switching**: Skips the visual equip animation entirely.
-- **Client-Side Only**: 100% safe to use on any multiplayer server (Hypixel, vanilla servers, etc.).
-- **Highly Compatible**: Works alongside PvP clients, custom HUDs, and render mods.
-- **Ultra Lightweight**: Negligible footprint, zero impact on frame rates.
+</div>
 
-### 🛠️ How it Works
-The mod utilizes a Fabric Mixin to hook into Minecraft's `ItemInHandRenderer.tick()` method:
-- It tracks the current item stacks in both the main hand and the offhand.
-- When an item swap is detected, it immediately updates the renderer's cached item stack and forces the hand height values (`mainHandHeight` and `offHandHeight`) to `1.0f` (fully equipped).
-- This bypasses the default downward-upward transition animation.
+## Поддерживаемые версии
 
-### ⚙️ Requirements & Building
-- **Minecraft**: `>=1.21.0` (Recommended: `1.21.1`)
-- **Fabric Loader**: `>=0.16.0`
-- **Java**: `>=21`
+Мод ориентирован на линейку **Minecraft Fabric** от `1.21.1` до `26.4`:
 
-To compile the mod from source, clone this repository and run:
+| Ветка Minecraft | Загрузчик | Java | Маппинги | Статус |
+|---|---|---|---|---|
+| `1.21.1` | Fabric `>=0.16.0` | Java 21 | Yarn (`1.21.1+build.3`) | Текущая сборка в `main` |
+| `1.21.4` – `1.21.11` | Fabric `>=0.16.0` | Java 21 | Yarn | Планируется отдельная ветка / релиз |
+| `26.1` – `26.4` | Fabric `>=0.20.1` | Java 25 | Loom 1.19+ / Gradle 9.8+ | Требует Java 25 и Gradle 9.8+ |
+
+## Настройки
+
+Через **Mod Menu** + **Cloth Config** (или напрямую в `config/fasttoolview.json`):
+
+| Параметр | По умолчанию | Диапазон | Описание |
+|---|---|---|---|
+| `instant` | `true` | `true` / `false` | Полностью отключает анимацию опускания/поднятия предметов |
+| `speed` | `2.0` | `0.1` – `10.0` | Множитель скорости анимации (активен при `instant: false`) |
+
+<details>
+<summary><b>Как это работает</b></summary>
+<br/>
+
+Мод использует клиентский Fabric Mixin для перехвата `HeldItemRenderer.updateHeldItems()`:
+
+- При `instant = true` сравнивает текущие `ItemStack` в основной и левой руках с кэшированными значениями рендерера; при изменении мгновенно обновляет стек и выставляет `equipProgressMainHand` / `equipProgressOffHand` в `1.0f`.
+- При `instant = false` и `speed != 1.0f` масштабирует шаг анимации (`0.4f * speed`) с ограничением через `MathHelper.clamp`.
+- Серверные пакеты и игровая логика не затрагиваются.
+
+</details>
+
+## Сборка
+
+### 1.21.1 (текущая конфигурация `main`)
+
+Требования: **JDK 21+**, **Gradle 8.8+** (в репозитории отсутствует `gradle-wrapper.jar`, поэтому можно использовать системный `gradle`).
+
 ```bash
-./gradlew build
+git clone https://github.com/Rom4ik-12/FastToolView.git
+cd FastToolView
+
+gradle build    # build/libs/fasttoolview-1.0.0.jar
 ```
-The compiled `.jar` file will be located in `build/libs/`.
+
+> Для **Minecraft 26.4** необходимы **JDK 25**, **Gradle 9.8.0+**, **Fabric Loom 1.19+** и **Fabric Loader 0.20.1+**.
 
 ---
 
-## Русский
+## Лицензия
 
-**FastToolView** — это легковесный клиентский мод для Minecraft на базе Fabric Loader. Он полностью отключает визуальную анимацию опускания и поднятия предметов (эффект покачивания) при переключении хотбара, делая смену инструментов мгновенной и плавной.
-
-Мод идеально подходит для PvP-игроков, спидраннеров и всех, кто предпочитает быстрый визуальный отклик без лишних анимаций рук на экране.
-
-### 🌟 Особенности
-- **Мгновенное переключение**: Полностью пропускает анимацию экипировки предметов.
-- **Только на стороне клиента**: Абсолютно безопасен для игры на любых мультиплеерных серверах.
-- **Высокая совместимость**: Совместим с PvP-клиентами, текстур-паками и кастомными интерфейсами.
-- **Максимальная оптимизация**: Не влияет на производительность и FPS.
-
-### 🛠️ Как это работает
-Мод использует Fabric Mixin для вмешательства в метод `ItemInHandRenderer.tick()` клиента игры:
-- Он отслеживает предметы в правой и левой руках игрока.
-- При обнаружении смены предмета мод мгновенно перезаписывает кэшированный предмет рендерера и выставляет высоту рук (`mainHandHeight` и `offHandHeight`) в значение `1.0f` (полностью экипировано).
-- В результате анимация переключения пропускается.
-
-### ⚙️ Требования и Сборка
-- **Minecraft**: `>=1.21.0` (Рекомендуется: `1.21.1`)
-- **Fabric Loader**: `>=0.16.0`
-- **Java**: `>=21`
-
-Для сборки мода из исходников выполните в терминале:
-```bash
-./gradlew build
-```
-Готовый файл `.jar` будет находиться в папке `build/libs/`.
-
----
-
-### 📄 License / Лицензия
-This project is licensed under the **MIT License**.
-Этот проект распространяется под лицензией **MIT**.
+Проект распространяется под лицензией **MIT**.

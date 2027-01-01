@@ -3,13 +3,13 @@
 	"id": "fasttoolview",
 	"version": "1.0.0",
 	"name": "FastToolView",
-	"description": "Makes item switching instant.",
+	"description": "Makes item switching instant or adjusts equip animation speed.",
 	"authors": [
-		"Antigravity"
+		"Rom4ik-12"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/fabricmc/fabric-example-mod"
+		"homepage": "https://github.com/Rom4ik-12/FastToolView",
+		"sources": "https://github.com/Rom4ik-12/FastToolView"
 	},
 	"license": "MIT",
 	"environment": "*",
