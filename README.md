@@ -8,7 +8,7 @@
 <br/>
 <br/>
 
-<a href="https://github.com/Rom4ik-12/FastToolView/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-download-dark.svg"><img src="assets/readme/btn-download-light.svg" height="44" alt="Скачать JAR"></picture></a>&#8202;<a href="https://github.com/Rom4ik-12/FastToolView/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-issues-dark.svg"><img src="assets/readme/btn-issues-light.svg" height="44" alt="Issues"></picture></a>
+<a href="https://github.com/Rom4ik-12/FastToolView/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-download-dark.svg"><img src="assets/readme/btn-download-light.svg" height="44" alt="Скачать JAR"></picture></a>&#8202;<a href="https://github.com/Rom4ik-12/FastToolView/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-issues-dark.svg"><img src="assets/readme/btn-issues-light.svg" height="44" alt="Issues"></picture></a>
 
 </div>
 
@@ -25,15 +25,19 @@
 
 </div>
 
-## Поддерживаемые версии
+## Поддерживаемые версии и релизы
 
-Мод ориентирован на линейку **Minecraft Fabric** от `1.21.1` до `26.4`:
+Сборка и публикация `.jar` автоматизированы через [GitHub Actions](.github/workflows/build.yml) (при пуше тега `v*` файлы прикрепляются к [GitHub Releases](https://github.com/Rom4ik-12/FastToolView/releases/latest)):
 
-| Ветка Minecraft | Загрузчик | Java | Маппинги | Статус |
-|---|---|---|---|---|
-| `1.21.1` | Fabric `>=0.16.0` | Java 21 | Yarn (`1.21.1+build.3`) | Текущая сборка в `main` |
-| `1.21.4` – `1.21.11` | Fabric `>=0.16.0` | Java 21 | Yarn | Планируется отдельная ветка / релиз |
-| `26.1` – `26.4` | Fabric `>=0.20.1` | Java 25 | Loom 1.19+ / Gradle 9.8+ | Требует Java 25 и Gradle 9.8+ |
+| Версия Minecraft | Java | Gradle | Релиз |
+|---|---|---|---|
+| `1.21.1` | Java 21 | `8.8` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
+| `1.21.4` | Java 21 | `8.11.1` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
+| `1.21.11` | Java 21 | `8.12.1` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
+| `26.1.2` | Java 25 | `9.8.0` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
+| `26.2` | Java 25 | `9.8.0` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
+| `26.3` | Java 25 | `9.8.0` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
+| `26.4` | Java 25 | `9.8.0` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
 
 ## Настройки
 

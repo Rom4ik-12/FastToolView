@@ -1,0 +1,96 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build MC ${{ matrix.mc_version }}
+    runs-on: ubuntu-latest
+    fail-fast: false
+    strategy:
+      matrix:
+        include:
+          - mc_version: "1.21.1"
+            java_version: "21"
+            gradle_version: "8.8"
+          - mc_version: "1.21.4"
+            java_version: "21"
+            gradle_version: "8.11.1"
+          - mc_version: "1.21.11"
+            java_version: "21"
+            gradle_version: "8.12.1"
+          - mc_version: "26.1.2"
+            java_version: "25"
+            gradle_version: "9.8.0"
+          - mc_version: "26.2"
+            java_version: "25"
+            gradle_version: "9.8.0"
+          - mc_version: "26.3"
+            java_version: "25"
+            gradle_version: "9.8.0"
+          - mc_version: "26.4"
+            java_version: "25"
+            gradle_version: "9.8.0"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java ${{ matrix.java_version }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ matrix.java_version }}
+
+      - name: Set up Gradle ${{ matrix.gradle_version }}
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ matrix.gradle_version }}
+
+      - name: Build with Gradle
+        run: gradle build -Pmc_version=${{ matrix.mc_version }}
+
+      - name: Rename output JAR for matrix version
+        run: |
+          mkdir -p dist
+          for f in build/libs/*.jar; do
+            case "$f" in
+              *-sources.jar|*-dev.jar) continue ;;
+            esac
+            base="$(basename "$f" .jar)"
+            cp "$f" "dist/${base}+mc${{ matrix.mc_version }}.jar"
+          done
+          ls -la dist/
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fasttoolview-mc${{ matrix.mc_version }}
+          path: dist/*.jar
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all built JARs
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.jar
+          generate_release_notes: true
