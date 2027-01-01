@@ -31,7 +31,7 @@
 
 | Версия Minecraft | Java | Gradle | Релиз |
 |---|---|---|---|
-| `1.21.1` | Java 21 | `8.8` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
+| `1.21.1` | Java 21 | `8.11.1` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
 | `1.21.4` | Java 21 | `8.11.1` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
 | `1.21.11` | Java 21 | `8.12.1` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
 | `26.1.2` | Java 25 | `9.8.0` | [Скачать (`releases/latest`)](https://github.com/Rom4ik-12/FastToolView/releases/latest) |
